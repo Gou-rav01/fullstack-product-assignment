@@ -1,6 +1,18 @@
 import { http, HttpResponse } from 'msw';
+import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '../../constants';
 
 const BASE = '/api';
+
+const paginate = (items, page, limit) => {
+  const start = (page - 1) * limit;
+  return items.slice(start, start + limit);
+};
+
+const matchesCategory = (product, categoryParam) => {
+  if (!categoryParam) return true;
+  const selectedCategories = categoryParam.split(',').map((category) => category.trim().toLowerCase());
+  return selectedCategories.includes(product.category.toLowerCase());
+};
 
 export const handlers = [
   http.post(`${BASE}/auth/login`, async ({ request }) => {
@@ -34,13 +46,18 @@ export const handlers = [
   http.get(`${BASE}/products`, ({ request }) => {
     const url = new URL(request.url);
     const page = parseInt(url.searchParams.get('page') || '1');
+    const limit = parseInt(url.searchParams.get('limit') || '10');
+    const search = (url.searchParams.get('search') || '').toLowerCase();
+    const category = url.searchParams.get('category');
+    const products = DEMO_PRODUCTS.filter((product) => {
+      const searchable = `${product.name} ${product.description} ${product.category}`.toLowerCase();
+      return searchable.includes(search) && matchesCategory(product, category);
+    });
+
     return HttpResponse.json({
       success: true,
-      data: [
-        { _id: '1', name: 'Product A', price: 10.99, category: 'Electronics', stock: 5, isActive: true, description: 'Desc A' },
-        { _id: '2', name: 'Product B', price: 25.00, category: 'Clothing', stock: 20, isActive: true, description: 'Desc B' },
-      ],
-      pagination: { total: 2, page, limit: 10, totalPages: 1 },
+      data: paginate(products, page, limit),
+      pagination: { total: products.length, page, limit, totalPages: Math.ceil(products.length / limit) },
     });
   }),
 
@@ -65,6 +82,6 @@ export const handlers = [
   }),
 
   http.get(`${BASE}/products/categories`, () => {
-    return HttpResponse.json({ success: true, data: ['Electronics', 'Clothing', 'Books'] });
+    return HttpResponse.json({ success: true, data: DEMO_CATEGORIES });
   }),
 ];

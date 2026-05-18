@@ -1,5 +1,7 @@
 const Product = require('../models/Product');
 
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const getProducts = async (req, res, next) => {
   try {
     const {
@@ -23,7 +25,20 @@ const getProducts = async (req, res, next) => {
     if (search.trim()) {
       filter.$text = { $search: search.trim() };
     }
-    if (category) filter.category = { $regex: new RegExp(category, 'i') };
+    
+    if (category) {
+      const selectedCategories = (Array.isArray(category) ? category : String(category).split(','))
+        .map((item) => item.trim())
+        .filter(Boolean);
+
+      if (selectedCategories.length === 1) {
+        filter.category = { $regex: new RegExp(escapeRegex(selectedCategories[0]), 'i') };
+      } else if (selectedCategories.length > 1) {
+        filter.category = {
+          $in: selectedCategories.map((item) => new RegExp(`^${escapeRegex(item)}$`, 'i')),
+        };
+      }
+    }
     if (minPrice !== undefined || maxPrice !== undefined) {
       filter.price = {};
       if (minPrice !== undefined) filter.price.$gte = parseFloat(minPrice);

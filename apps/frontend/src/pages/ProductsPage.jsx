@@ -1,18 +1,21 @@
 import React from 'react';
-import { useState, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import useProducts from '../hooks/useProducts';
 import useDebounce from '../hooks/useDebounce';
 import { productsApi } from '../services/api';
 import ProductCard from '../components/ProductCard';
 import ProductModal from '../components/ProductModal';
+import CategoryCombobox from '../components/CategoryCombobox';
+import PriceRangeSlider from '../components/PriceRangeSlider';
 import ConfirmModal from '../components/ConfirmModal';
 import Pagination from '../components/Pagination';
 import Spinner from '../components/Spinner';
 import Toast from '../components/Toast';
+import { DEMO_CATEGORIES, PRICE_RANGE_LIMIT } from '../constants';
 
 const ProductsPage = () => {
   const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('');
+  const [selectedCategories, setSelectedCategories] = useState([]);
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
   const [sortBy, setSortBy] = useState('createdAt');
@@ -23,6 +26,7 @@ const ProductsPage = () => {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [mutating, setMutating] = useState(false);
   const [toast, setToast] = useState(null);
+  const [categories, setCategories] = useState(DEMO_CATEGORIES);
 
   const debouncedSearch = useDebounce(search, 400);
   const debouncedMin = useDebounce(minPrice, 400);
@@ -32,7 +36,7 @@ const ProductsPage = () => {
     page,
     limit: 10,
     search: debouncedSearch,
-    category,
+    category: selectedCategories,
     minPrice: debouncedMin,
     maxPrice: debouncedMax,
     sortBy,
@@ -40,6 +44,20 @@ const ProductsPage = () => {
   };
 
   const { products, pagination, loading, error, refetch } = useProducts(params);
+
+  const loadCategories = useCallback(async () => {
+    try {
+      const data = await productsApi.categories();
+      setCategories(data.data?.length ? data.data : DEMO_CATEGORIES);
+    } catch {
+      setCategories(DEMO_CATEGORIES);
+    }
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    loadCategories();
+  }, [loadCategories]);
 
   const showToast = useCallback((message, type = 'success') => {
     setToast({ message, type });
@@ -50,12 +68,19 @@ const ProductsPage = () => {
     setPage(1);
   }, []);
 
+  const handlePriceRangeChange = useCallback((nextMin, nextMax) => {
+    setMinPrice(nextMin);
+    setMaxPrice(nextMax);
+    setPage(1);
+  }, []);
+
   const handleCreate = async (body) => {
     setMutating(true);
     try {
       await productsApi.create(body);
       setEditTarget(undefined);
       showToast('Product created successfully');
+      loadCategories();
       refetch();
     } catch (err) {
       showToast(err.message, 'error');
@@ -70,6 +95,7 @@ const ProductsPage = () => {
       await productsApi.update(editTarget._id, body);
       setEditTarget(undefined);
       showToast('Product updated successfully');
+      loadCategories();
       refetch();
     } catch (err) {
       showToast(err.message, 'error');
@@ -101,7 +127,7 @@ const ProductsPage = () => {
         </div>
         <button
           onClick={() => setEditTarget(null)}
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-700 transition-colors flex items-center gap-2"
+          className="btn btn-primary btn-md"
         >
           + Add Product
         </button>
@@ -114,36 +140,28 @@ const ProductsPage = () => {
             placeholder="Search products..."
             value={search}
             onChange={(e) => handleFilterChange(setSearch)(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 col-span-1 sm:col-span-2 lg:col-span-1"
+            className="form-control filter-control col-span-1 sm:col-span-2 lg:col-span-1"
           />
-          <input
-            type="text"
+          <CategoryCombobox
+            value={selectedCategories}
+            onChange={handleFilterChange(setSelectedCategories)}
+            categories={categories}
             placeholder="Category"
-            value={category}
-            onChange={(e) => handleFilterChange(setCategory)(e.target.value)}
-            className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            allowClear
+            multiple
+            inputClassName="form-control filter-control"
           />
-          <div className="flex gap-2">
-            <input
-              type="number"
-              placeholder="Min $"
-              value={minPrice}
-              onChange={(e) => handleFilterChange(setMinPrice)(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
-            />
-            <input
-              type="number"
-              placeholder="Max $"
-              value={maxPrice}
-              onChange={(e) => handleFilterChange(setMaxPrice)(e.target.value)}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
-            />
-          </div>
+          <PriceRangeSlider
+            minPrice={minPrice}
+            maxPrice={maxPrice}
+            limit={PRICE_RANGE_LIMIT}
+            onChange={handlePriceRangeChange}
+          />
           <div className="flex gap-2">
             <select
               value={sortBy}
               onChange={(e) => { setSortBy(e.target.value); setPage(1); }}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+              className="form-control filter-control"
             >
               <option value="createdAt">Date</option>
               <option value="name">Name</option>
@@ -153,7 +171,7 @@ const ProductsPage = () => {
             <select
               value={order}
               onChange={(e) => { setOrder(e.target.value); setPage(1); }}
-              className="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
+              className="form-control filter-control"
             >
               <option value="desc">Desc</option>
               <option value="asc">Asc</option>
@@ -172,7 +190,7 @@ const ProductsPage = () => {
         <div className="bg-red-50 text-red-700 rounded-xl p-6 text-center">
           <p className="font-medium">Failed to load products</p>
           <p className="text-sm mt-1">{error}</p>
-          <button onClick={refetch} className="mt-3 text-sm underline hover:no-underline">Try again</button>
+          <button onClick={refetch} className="btn btn-secondary btn-sm mt-3">Try again</button>
         </div>
       )}
 
@@ -203,6 +221,7 @@ const ProductsPage = () => {
       {editTarget !== undefined && (
         <ProductModal
           product={editTarget}
+          categories={categories}
           loading={mutating}
           onClose={() => setEditTarget(undefined)}
           onSubmit={editTarget ? handleUpdate : handleCreate}

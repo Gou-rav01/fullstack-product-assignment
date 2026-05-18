@@ -14,7 +14,7 @@ const Pagination = ({ pagination, onPageChange }) => {
         <button
           disabled={page === 1}
           onClick={() => onPageChange(page - 1)}
-          className="px-3 py-1 rounded border disabled:opacity-40 hover:bg-gray-100"
+          className="btn btn-secondary btn-sm"
         >
           &laquo;
         </button>
@@ -24,7 +24,7 @@ const Pagination = ({ pagination, onPageChange }) => {
             <button
               key={p}
               onClick={() => onPageChange(p)}
-              className={`px-3 py-1 rounded border ${p === page ? 'bg-blue-600 text-white border-blue-600' : 'hover:bg-gray-100'}`}
+              className={`btn btn-sm ${p === page ? 'btn-primary' : 'btn-secondary'}`}
             >
               {p}
             </button>
@@ -33,7 +33,7 @@ const Pagination = ({ pagination, onPageChange }) => {
         <button
           disabled={page === totalPages}
           onClick={() => onPageChange(page + 1)}
-          className="px-3 py-1 rounded border disabled:opacity-40 hover:bg-gray-100"
+          className="btn btn-secondary btn-sm"
         >
           &raquo;
         </button>

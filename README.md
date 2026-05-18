@@ -80,6 +80,13 @@ npm run dev
 # Swagger UI  at http://localhost:5000/api/docs
 ```
 
+Seed demo products and categories:
+
+```bash
+cd apps/backend
+npm run seed
+```
+
 ### 4. Start the frontend
 
 ```bash

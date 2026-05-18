@@ -47,6 +47,25 @@ const products = [
   { name: 'Scented Candle Set 3pc', description: 'Hand-poured soy wax candles in lavender, vanilla and cedarwood. 45-hour burn each.', price: 39.95, category: 'Home Decor', stock: 60, sku: 'DECO-001', imageUrl: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400' },
   { name: 'Ceramic Coffee Mug 350ml', description: 'Handcrafted ceramic mug with minimalist design. Microwave and dishwasher safe.', price: 18.99, category: 'Kitchen', stock: 100, sku: 'KTCH-003', imageUrl: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400' },
   { name: 'Sunglasses Polarized UV400', description: 'Lightweight polarized sunglasses with UV400 protection and scratch-resistant lenses.', price: 64.99, category: 'Accessories', stock: 55, sku: 'ACCS-002', imageUrl: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400', isActive: true },
+  { name: 'Pour-Over Coffee Kit', description: 'Glass dripper, reusable filter, carafe and scale for a cleaner morning brew.', price: 84.50, category: 'Kitchen', stock: 31, sku: 'KTCH-004', imageUrl: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400' },
+  { name: 'Minimal Desk Lamp', description: 'Dimmable LED desk lamp with warm and cool modes for focused work.', price: 72.00, category: 'Home Decor', stock: 44, sku: 'DECO-002', imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400' },
+  { name: 'Travel Packing Cubes 6pc', description: 'Lightweight luggage organizers for cleaner packing and faster unpacking.', price: 32.99, category: 'Travel', stock: 76, sku: 'TRVL-001', imageUrl: 'https://images.unsplash.com/photo-1553531889-e6cf4d692b1b?w=400' },
+  { name: 'Daily Facial Cleanser', description: 'Gentle gel cleanser with aloe and green tea for everyday skincare.', price: 18.50, category: 'Beauty', stock: 83, sku: 'BTY-001', imageUrl: 'https://images.unsplash.com/photo-1556228724-4b7f16346c86?w=400' },
+  { name: 'Cotton Oversized Hoodie', description: 'Heavyweight cotton fleece hoodie with a relaxed fit and ribbed cuffs.', price: 68.00, category: 'Apparel', stock: 52, sku: 'APRL-001', imageUrl: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400' },
+  { name: 'Pet Grooming Brush', description: 'Self-cleaning slicker brush for reducing shedding and keeping coats smooth.', price: 21.99, category: 'Pets', stock: 67, sku: 'PETS-001', imageUrl: 'https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=400' },
+  { name: 'Portable Car Vacuum', description: 'Compact high-suction vacuum with washable filter and crevice attachments.', price: 54.99, category: 'Automotive', stock: 26, sku: 'AUTO-001', imageUrl: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=400' },
+  { name: 'Watercolor Paint Set', description: 'Artist-grade watercolor palette with 36 colors and travel brush.', price: 46.00, category: 'Art Supplies', stock: 39, sku: 'ART-001', imageUrl: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=400' },
+  { name: 'USB-C Docking Station', description: 'Seven-port aluminum hub with HDMI, ethernet, card reader and power delivery.', price: 94.99, category: 'Electronics', stock: 34, sku: 'ELEC-006', imageUrl: 'https://images.unsplash.com/photo-1625842268584-8f3296236761?w=400' },
+  { name: 'Compact Mirrorless Camera', description: 'Travel-friendly mirrorless camera with 24MP sensor, 4K video and kit lens.', price: 849.00, category: 'Electronics', stock: 11, sku: 'ELEC-007', imageUrl: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400' },
+  { name: 'Wi-Fi 6 Mesh Router', description: 'Tri-band mesh router with fast whole-home coverage and simple app setup.', price: 249.99, category: 'Electronics', stock: 24, sku: 'ELEC-008', imageUrl: 'https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=400' },
+  { name: 'Portable SSD 2TB', description: 'Pocket-size external SSD with USB-C transfer speeds up to 1050 MB/s.', price: 179.99, category: 'Electronics', stock: 38, sku: 'ELEC-009', imageUrl: 'https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400' },
+  { name: 'Wireless Charging Stand', description: 'Fast Qi charging stand for phone, earbuds and smartwatch nightstand setups.', price: 59.99, category: 'Electronics', stock: 58, sku: 'ELEC-010', imageUrl: 'https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=400' },
+  { name: 'Action Camera 4K', description: 'Waterproof 4K action camera with image stabilization and two batteries.', price: 229.00, category: 'Electronics', stock: 19, sku: 'ELEC-011', imageUrl: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400' },
+  { name: 'Noise-Isolating Earbuds', description: 'True wireless earbuds with adaptive ANC, transparency mode and compact case.', price: 149.99, category: 'Electronics', stock: 46, sku: 'ELEC-012', imageUrl: 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400' },
+  { name: 'Smart Home Security Camera', description: 'Indoor/outdoor security camera with night vision, motion alerts and two-way audio.', price: 129.00, category: 'Electronics', stock: 33, sku: 'ELEC-013', imageUrl: 'https://images.unsplash.com/photo-1558002038-1055907df827?w=400' },
+  { name: 'Tablet Pro 11"', description: 'Slim tablet with high-refresh display, stylus support and all-day battery life.', price: 699.00, category: 'Electronics', stock: 17, sku: 'ELEC-014', imageUrl: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400' },
+  { name: 'Gaming Mouse Lightweight', description: 'Ultra-light wireless gaming mouse with low-latency sensor and programmable buttons.', price: 79.99, category: 'Electronics', stock: 41, sku: 'ELEC-015', imageUrl: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=400' },
+  { name: 'Herb Garden Starter Kit', description: 'Indoor herb kit with basil, mint, cilantro seeds, pots and plant markers.', price: 27.50, category: 'Garden', stock: 48, sku: 'GARD-001', imageUrl: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400' },
 ];
 
 async function seed() {
@@ -71,7 +90,7 @@ async function seed() {
     console.log(`Removed ${existing} existing products`);
   }
 
-  // Insert 20 products
+  // Insert demo products
   const docs = products.map((p) => ({ ...p, isActive: p.isActive !== false, createdBy: user._id }));
   await Product.insertMany(docs);
   console.log(`Seeded ${docs.length} products`);

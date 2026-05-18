@@ -214,6 +214,7 @@ paths:
           in: query
           schema:
             type: string
+          description: Category name, or comma-separated category names for multi-select filters
         - name: minPrice
           in: query
           schema:

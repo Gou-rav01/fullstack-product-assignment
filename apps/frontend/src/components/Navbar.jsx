@@ -18,7 +18,7 @@ const Navbar = () => {
             </span>
             <button
               onClick={logout}
-              className="text-sm text-gray-600 hover:text-red-600 font-medium transition-colors"
+              className="text-sm text-gray-600 hover:text-red-600 font-medium transition-colors cursor-pointer"
             >
               Sign out
             </button>

@@ -89,6 +89,21 @@ describe('Products API', () => {
       expect(res.body.data.length).toBeGreaterThan(0);
     });
 
+    it('should filter by multiple categories', async () => {
+      await request(app)
+        .post('/api/products')
+        .set('Authorization', `Bearer ${token}`)
+        .send({ ...productPayload, name: 'Book Product', sku: 'BOOK-001', category: 'Books' });
+
+      const res = await request(app)
+        .get('/api/products?category=Electronics,Books')
+        .set('Authorization', `Bearer ${token}`);
+
+      expect(res.status).toBe(200);
+      expect(res.body.data).toHaveLength(2);
+      expect(res.body.data.map((product) => product.category).sort()).toEqual(['Books', 'Electronics']);
+    });
+
     it('should return empty for non-matching category', async () => {
       const res = await request(app)
         .get('/api/products?category=NonExistentCategory')

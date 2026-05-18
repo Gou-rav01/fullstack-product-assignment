@@ -1,9 +1,10 @@
 import React from 'react';
 import { useState, useEffect } from 'react';
+import CategoryCombobox from './CategoryCombobox';
 
 const EMPTY = { name: '', description: '', price: '', category: '', stock: '0', sku: '', imageUrl: '', isActive: true };
 
-const ProductModal = ({ product, onClose, onSubmit, loading }) => {
+const ProductModal = ({ product, categories = [], onClose, onSubmit, loading }) => {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
 
@@ -51,7 +52,7 @@ const ProductModal = ({ product, onClose, onSubmit, loading }) => {
         type={type}
         value={form[key]}
         onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
-        className={`w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 ${errors[key] ? 'border-red-400' : 'border-gray-300'}`}
+        className={`form-control px-3 py-2 ${errors[key] ? 'border-red-400' : ''}`}
         {...extra}
       />
       {errors[key] && <p className="text-red-500 text-xs mt-1">{errors[key]}</p>}
@@ -77,7 +78,7 @@ const ProductModal = ({ product, onClose, onSubmit, loading }) => {
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
               rows={3}
-              className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="form-control px-3 py-2"
               placeholder="Product description..."
             />
           </div>
@@ -87,7 +88,15 @@ const ProductModal = ({ product, onClose, onSubmit, loading }) => {
             {field('Stock', 'stock', 'number', { min: '0', step: '1' })}
           </div>
 
-          {field('Category *', 'category', 'text', { placeholder: 'e.g. Electronics' })}
+          <CategoryCombobox
+            label="Category *"
+            value={form.category}
+            onChange={(category) => setForm((f) => ({ ...f, category }))}
+            categories={categories}
+            placeholder="e.g. Electronics"
+            error={errors.category}
+            inputClassName={`form-control px-3 py-2 ${errors.category ? 'border-red-400' : ''}`}
+          />
 
           <div className="grid grid-cols-2 gap-4">
             {field('SKU', 'sku', 'text', { placeholder: 'e.g. WH-001' })}
@@ -100,7 +109,7 @@ const ProductModal = ({ product, onClose, onSubmit, loading }) => {
               id="isActive"
               checked={form.isActive}
               onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))}
-              className="h-4 w-4 text-blue-600 rounded"
+              className="h-4 w-4 text-blue-600 rounded cursor-pointer"
             />
             <label htmlFor="isActive" className="text-sm text-gray-700">Active</label>
           </div>
@@ -109,14 +118,14 @@ const ProductModal = ({ product, onClose, onSubmit, loading }) => {
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 border border-gray-300 rounded-lg py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="btn btn-secondary btn-md flex-1"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 bg-blue-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="btn btn-primary btn-md flex-1"
             >
               {loading ? 'Saving...' : product ? 'Update Product' : 'Add Product'}
             </button>

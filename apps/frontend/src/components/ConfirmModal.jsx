@@ -8,14 +8,14 @@ const ConfirmModal = ({ message, onConfirm, onCancel, loading }) => (
       <div className="flex gap-3">
         <button
           onClick={onCancel}
-          className="flex-1 border border-gray-300 rounded-lg py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+          className="btn btn-secondary btn-md flex-1"
         >
           Cancel
         </button>
         <button
           onClick={onConfirm}
           disabled={loading}
-          className="flex-1 bg-red-600 text-white rounded-lg py-2 text-sm font-medium hover:bg-red-700 disabled:opacity-50"
+          className="btn btn-danger btn-md flex-1"
         >
           {loading ? 'Deleting...' : 'Delete'}
         </button>
