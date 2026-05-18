@@ -50,8 +50,9 @@ export const handlers = [
     const search = (url.searchParams.get('search') || '').toLowerCase();
     const category = url.searchParams.get('category');
     const products = DEMO_PRODUCTS.filter((product) => {
-      const searchable = `${product.name} ${product.description} ${product.category}`.toLowerCase();
-      return searchable.includes(search) && matchesCategory(product, category);
+      const name = product.name.toLowerCase();
+      const matchesSearch = !search || name.startsWith(search);
+      return matchesSearch && matchesCategory(product, category);
     });
 
     return HttpResponse.json({

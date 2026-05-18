@@ -23,7 +23,7 @@ const getProducts = async (req, res, next) => {
     const filter = {};
 
     if (search.trim()) {
-      filter.$text = { $search: search.trim() };
+      filter.name = { $regex: new RegExp(`^${escapeRegex(search.trim())}`, 'i') };
     }
     
     if (category) {
